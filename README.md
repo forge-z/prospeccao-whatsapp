@@ -1,22 +1,24 @@
-# Prospecção comercial pelo WhatsApp
+# Prospecção comercial autônoma pelo WhatsApp
 
-Uma Agent Skill em português para transformar contatos comerciais pelo WhatsApp em conversas, com autorização do destinatário, acompanhamento e aprovação humana antes de cada rodada de envio.
+Uma Agent Skill em português para um agente de prospecção que executa ciclos de conversa pelo WhatsApp dentro de uma política definida pelo responsável. Depois de configurada e ativada, a rotina de abertura, resposta, material e follow-up acontece sem pedir aprovação a cada mensagem. Decisões comerciais e exceções continuam com uma pessoa.
 
 > **82% de índice de resposta em um teste real do procedimento original.**
 >
-> Resultado informado pelo responsável pelo teste. É uma observação de campo, não uma garantia de desempenho nem uma estimativa de vendas. O tamanho da amostra, o período, a composição do público e a definição exata de resposta não foram divulgados; a versão pública foi generalizada e não foi reavaliada em campo.
+> Resultado informado pelo responsável pelo teste. É uma observação de campo, não uma garantia de desempenho nem uma estimativa de vendas. O tamanho da amostra, o período, a composição do público e a definição exata de resposta não foram divulgados; a versão pública foi generalizada e não foi reavaliada em campo. O resultado não garante o mesmo desempenho em operação autônoma.
 
-O ponto central é simples: abrir espaço para uma conversa, entender a resposta e só então apresentar o material comercial. O agente auxilia na execução, não substitui as decisões comerciais.
+O ponto central é simples: abrir espaço para conversa com uma saudação curta, oferecer o material depois da resposta e transferir qualquer decisão comercial para o responsável.
 
 ## O que a skill faz
 
-- Organiza uma fila de contatos elegíveis e evita abordagens duplicadas.
-- Prepara mensagens curtas, contextualizadas e identificadas.
-- Interpreta respostas e diferencia interesse real de notificações automáticas.
-- Compartilha catálogos e links oficiais quando solicitados ou aceitos.
-- Sugere follow-ups pontuais e encaminha negociações para uma pessoa.
-- Mantém o funil atualizado e permite medir respostas, interesse e conversão separadamente.
-- Respeita consentimento, opt-out e a aprovação humana antes de enviar.
+- Trabalha somente com o público, as fontes de contato, o roteiro e os limites autorizados na ativação.
+- Executa ciclos autônomos: consulta a sessão, lê respostas novas, envia aberturas e materiais previstos, faz um único follow-up quando devido e atualiza o funil.
+- Controla intervalo entre contatos, teto diário, exclusões e conversas já atendidas para não abordar ninguém duas vezes.
+- Reconhece respostas humanas, automáticas, pedidos de remoção e sinais que precisam de revisão.
+- Encaminha preço, cotação, pedido, visita, reclamação, conteúdo sem texto e casos ambíguos para uma pessoa.
+- Mantém o registro auditável e não reenvia quando o resultado do provedor é incerto.
+- Respeita opt-out, limitações do canal e as regras definidas para a operação.
+
+Os textos literais do roteiro privado, ofertas, links, materiais, contatos e credenciais não fazem parte deste repositório. A skill descreve o comportamento esperado; valores concretos ficam no ambiente de cada operação.
 
 ## Instalação
 
@@ -28,37 +30,41 @@ Clone a pasta em um ambiente de trabalho do agente:
 git clone https://github.com/forge-z/prospeccao-whatsapp.git
 ```
 
-Importe a pasta como skill no seu agente compatível ou copie a pasta inteira para o diretório de skills documentado pelo seu agente. Mantenha os arquivos de referência junto de `SKILL.md`. Este repositório contém instruções e exemplos; não instala nem conecta contas automaticamente.
+Importe a pasta como skill no agente compatível ou copie a pasta inteira para o diretório de skills documentado pelo seu agente. Mantenha os arquivos de referência junto de `SKILL.md`. Este repositório contém instruções e exemplos; não instala nem conecta contas automaticamente.
 
 ## Primeiro uso
 
-Peça ao agente para identificar quais ferramentas autorizadas estão disponíveis e configurar a operação com você. Informe identidade comercial, público, registro de consentimento, materiais válidos, limites e destino do registro. Não salve credenciais, contatos reais ou conversas no repositório.
+Informe ao agente os acessos já autorizados e a política da operação: identidade comercial, público e origem dos contatos, roteiro, materiais vigentes, horários, limites, registro e responsável pelas exceções. Não salve credenciais, contatos reais ou conversas no repositório. Comece com uma simulação e uma quantidade pequena de contatos.
 
 Prompt inicial:
 
-> Use a skill prospeccao-whatsapp. Mapeie os contatos que já consentiram com as comunicações da nossa empresa pelo WhatsApp. Confira o histórico, proponha uma pequena rodada e apresente os textos exatos para minha aprovação. Não envie nada até que eu aprove a rodada.
+> Use a skill prospeccao-whatsapp. Configure a operação comigo usando os acessos, o roteiro e os limites que eu informar. Faça uma simulação primeiro. Depois da minha ativação, execute os ciclos autonomamente dentro dessa política, sem pedir aprovação para cada mensagem. Encaminhe as exceções e registre os resultados. Não envie nada antes de eu confirmar a configuração inicial.
+
+A confirmação da configuração vale para a política descrita. O agente deve pedir decisão quando aparecer uma situação fora dela; não deve ampliar público, limites, roteiro, materiais ou acessos por conta própria.
 
 ## Fluxo
 
 ```text
-Consentimento e validação
-  -> abertura identificada
-  -> resposta humana
-  -> autorização para compartilhar material
-  -> conversa / material
-  -> follow-up pontual ou encaminhamento
-  -> registro do resultado
+Configuração e simulação
+  -> ativação pelo responsável
+  -> ciclos autônomos
+       -> sessão e registro conferidos
+       -> respostas e exceções tratadas primeiro
+       -> follow-up previsto, se devido
+       -> abertura de contato elegível dentro do limite
+       -> registro do resultado
+  -> pausa, revisão de política ou exceção encaminhada
 ```
 
-A aprovação da equipe não substitui o consentimento da pessoa destinatária. Não serve para disparos indiscriminados, extração de listas ou contorno de bloqueios. Use canais autorizados e as regras aplicáveis do [WhatsApp Business](https://business.whatsapp.com/policy).
+A autorização da operação não cria permissão do destinatário nem substitui a base legal aplicável. Não use a skill para disparos indiscriminados, listas compradas ou contorno de bloqueios. Use integrações autorizadas e siga a política vigente do [WhatsApp Business](https://business.whatsapp.com/policy) e a lei aplicável.
 
 ## Documentação
 
-- [SKILL.md](SKILL.md): instruções para o agente.
-- [Configuração e ferramentas](references/configuracao.md): integração e registros.
-- [Métricas](references/metricas.md): como medir e comparar desempenho.
+- [SKILL.md](SKILL.md): comportamento do agente autônomo e roteiro genérico.
+- [Configuração e ferramentas](references/configuracao.md): política permanente, integrações e registro.
+- [Métricas](references/metricas.md): como medir sem confundir automação com resposta humana.
 - [Cenários de validação](references/cenarios.md): exercícios fictícios sem envio real.
 
 ## Contribuições
 
-Sugestões para melhorar as instruções e os cenários são bem-vindas. Ao compartilhar resultados, preserve a privacidade dos contatos e das operações e informe como a taxa foi calculada.
+Sugestões para melhorar as instruções e os cenários são bem-vindas. Nunca envie dados da operação, contatos, números, links privados ou o roteiro concreto. Em resultados divulgados, preserve a privacidade e informe como a taxa foi calculada.
