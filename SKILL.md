@@ -57,6 +57,20 @@ Problemas que atingem a conta inteira (sessão, credencial, bloqueio, política 
 
 A primeira mensagem é uma saudação curta do roteiro aprovado, sem nome do contato, apresentação comercial, catálogo, preço ou link. Escolha a variante por uma regra estável definida na configuração, respeitando o horário local. Não varie o texto para parecer uma pessoa diferente nem burlar limites.
 
+### Sugestões de saudação inicial
+
+Os exemplos abaixo são genéricos, não o roteiro privado. Use somente a versão aprovada na configuração. Para novas aberturas, selecione **uma** variante pelo índice estável do contato (por exemplo, ID numérico `% 5`). Antes do meio-dia local, use a coluna da manhã; a partir das 12h, a da tarde.
+
+| Variante | Antes de 12h | A partir de 12h |
+|---|---|---|
+| 0 | Oi! Como você está? | Oi, boa tarde! Como você está? |
+| 1 | Olá, tudo certo por aí? | Olá, boa tarde! Tudo certo por aí? |
+| 2 | Bom dia! Tudo bem com você? | Boa tarde! Tudo bem com você? |
+| 3 | Oi, bom dia! Como vai? | Oi, boa tarde! Como vai? |
+| 4 | Olá, bom dia! Espero que seu dia esteja indo bem. | Olá, boa tarde! Espero que seu dia esteja indo bem. |
+
+Envie só a saudação escolhida. Não acrescente nome, empresa, catálogo, preço ou link e não mande várias variantes juntas. Se o texto aprovado na configuração for outro, ele prevalece.
+
 Só depois de uma resposta humana abra espaço para oferecer o material. Exemplo fictício de oferta, sempre substituído pelo texto da configuração privada:
 
 > Quer que eu envie uma apresentação dos nossos materiais?
