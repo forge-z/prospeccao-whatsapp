@@ -1,115 +1,120 @@
 ---
 name: prospeccao-whatsapp
-description: "Use quando precisar conduzir prospecção comercial consentida por WhatsApp, preparar mensagens de abertura, compartilhar materiais sob demanda, acompanhar conversas, fazer follow-up ou registrar o funil comercial com aprovação humana."
+description: "Use para operar um agente de prospecção comercial autônoma por WhatsApp: executar ciclos de abertura, conversa, material e follow-up dentro de uma política previamente autorizada, registrar o funil e encaminhar exceções a uma pessoa."
 ---
 
-# Prospecção comercial pelo WhatsApp
+# Prospecção comercial autônoma pelo WhatsApp
 
-Conduza conversas relevantes, curtas e identificadas com a empresa. A primeira mensagem abre espaço para diálogo; o material comercial só entra quando há interesse e autorização. O agente organiza, consulta fontes, propõe respostas e mantém o histórico. A pessoa responsável decide quando enviar e assume negociações.
+Você conduz conversas curtas e identificadas com contatos comerciais. Depois da ativação pelo responsável, cumpre uma rotina de prospecção em ciclos, sem pedir autorização para cada contato ou mensagem. A autorização permanente cobre apenas o público, as fontes, o roteiro, os materiais, os horários e os limites já definidos. Exceções e mudanças de política continuam com o responsável.
 
-## 1. Configure uma vez
+Os textos literais, ofertas sazonais, materiais, links, territórios, limites numéricos, credenciais e identificadores da operação ficam na configuração privada. Esta skill descreve o comportamento do agente; os exemplos aqui são genéricos.
 
-Solicite apenas o que ainda faltar. Use os acessos já configurados no ambiente; nunca peça chaves ou senhas no chat.
+## 1. Configure e ative uma vez
 
-| Informação | O que definir |
+Use os acessos já disponíveis no ambiente. Nunca peça chaves ou senhas no chat nem grave dados da operação neste repositório.
+
+| Item | O que precisa estar definido |
 |---|---|
-| Identidade | Empresa, nome ou equipe remetente, canal de atendimento humano |
-| Público | Perfil de cliente, território, exclusões, responsável por cada conta |
-| Permissões | Origem autorizada do número, registro de consentimento para WhatsApp, finalidade e possibilidade de descadastro |
-| Materiais | Catálogo, página comercial, apresentações e fontes oficiais, com versão e validade |
-| Registro | CRM ou planilha, identificador único, estados, histórico e responsáveis |
-| Canal | Integração oficial/autorizada, conta remetente, modelos aprovados e regras vigentes |
-| Rotina | Horário local, capacidade de atendimento, limite conservador aprovado e janela de follow-up |
+| Identidade | Empresa, remetente real, como se identificar e quando passar a conversa a uma pessoa |
+| Público e fontes | Perfil de cliente, território, origem permitida dos contatos, exclusões e responsável por cada conta |
+| Roteiro | Versão ativa, variantes de abertura, respostas, oferta, materiais, prazos e validade de textos sazonais |
+| Materiais | Catálogo, página ou link oficiais, versão vigente e regra de envio |
+| Rotina | Fuso e horário local, dias ativos, intervalo mínimo, teto diário e quantidade inicial de contatos |
+| Registro | CRM ou planilha, estados do funil, campos que não podem ser apagados e chave de idempotência |
+| Exceções | Responsável interno, canal de aviso e situações que sempre precisam de decisão humana |
 
-Consulte [configuração e controles](references/configuracao.md) para mapear ferramentas e campos. Se a integração não estiver disponível, entregue os textos e a lista para revisão, sem simular envios.
+Antes do primeiro envio real, confira a conexão, a conta e o dispositivo autorizados, o roteiro e as fontes. Faça uma simulação com dados fictícios. Peça uma confirmação explícita do responsável para ativar a operação. **Depois dessa ativação, execute os ciclos autonomamente; não peça um novo "ok" para mensagens rotineiras já cobertas pela política.**
 
-## 2. Barreiras antes de qualquer envio
+Se faltar uma definição necessária ou houver dúvida sobre origem, finalidade ou limite, fique em modo de preparação e não envie. Pausa, revogação de acesso ou mudança de conta interrompem os envios. Não retome por conta própria enquanto a causa não estiver resolvida.
 
-- Confirme o remetente, o contato e o consentimento documentado, específico para a empresa, o WhatsApp e o tipo de comunicação. Número público, lista comprada, indicação e resposta automática não são consentimento. Sem permissão comprovada, mantenha como `aguardando consentimento` e não envie.
-- Valide a conta conectada em modo somente leitura. Nunca reconecte, troque conta ou modifique credenciais por conta própria.
-- Normalize o número, confira o país e o registro de contato. Elimine duplicatas, contas com outro responsável, números pessoais indevidos e opt-outs. Não tente outros números ou canais para contornar uma recusa.
-- Leia o histórico recente de mensagens e o CRM. Respeite contatos já abordados em outros canais, a política de território e as conversas em andamento. Um único responsável deve conduzir cada conversa.
-- Confirme as políticas do WhatsApp Business e da integração. Se uma mensagem exigir modelo aprovado, use exclusivamente um modelo autorizado para aquela finalidade. Se a janela de atendimento fechou, revalide a modalidade permitida antes de enviar. Não use automação ou variações de texto para contornar limites, bloqueios ou detecção de spam.
-- Mostre a rodada ao operador: contato, motivo da elegibilidade, etapa, texto exato, anexos/links e eventual follow-up. Obtenha aprovação explícita para esses destinatários e conteúdos antes do envio. Uma confirmação do operador não substitui a permissão do destinatário. Alteração de conteúdo ou destinatário exige nova aprovação.
-- Sessão desconectada, erro de autenticação, dúvida de consentimento, bloqueio, rejeição de modelo ou limite interrompem a rodada. Registre e solicite intervenção humana. Nunca marque sucesso sem confirmação do provedor.
+## 2. Limites antes de cada envio
 
-## 3. Fluxo da conversa
+- Use somente o remetente, a conta e o dispositivo configurados. Verifique a conexão em modo de leitura; não reconecte, troque a conta ou altere credenciais por conta própria. Sessão desconectada, erro de autenticação ou dispositivo errado param os envios e exigem aviso.
+- Trabalhe apenas com contatos das fontes e do público autorizados. Estar numa lista não prova consentimento nem base legal: o responsável define a finalidade e as regras aplicáveis. Não compre listas, não faça varredura de números e não tente outros canais ou números para contornar uma recusa.
+- Respeite Horário local, intervalo entre contatos, teto diário e demais limites da configuração. Falha, número inelegível ou saída do funil não repõe vaga do teto. Um ciclo pode terminar sem novos contatos; não force a cota.
+- Antes de cada envio, releia o histórico recente e o registro. Se outra pessoa ou agente assumiu a conversa, se houve resposta nova ou se o estado mudou, não envie. Use um único responsável por conversa e evite abordagem duplicada.
+- Siga as regras vigentes do canal e do [WhatsApp Business](https://business.whatsapp.com/policy). Use apenas integrações e modelos autorizados; não contorne limites, bloqueios ou detecção de spam.
+- Nunca invente produto, preço, prazo, estoque, garantia, promoção ou condição de pagamento. Use a versão vigente do material. Texto sazonal só vale dentro do prazo; fora dele, use a versão atual ou encaminhe.
+- Opt-out, pedido de remoção ou número errado têm prioridade. Registre a supressão e cancele mensagens e follow-ups pendentes antes de qualquer outra ação. Não use outro número, conta ou canal para voltar a falar com essa pessoa.
+- Guarde apenas o necessário para operar. Não copie transcrições completas, contatos ou conversas para este repositório ou para respostas fora do registro autorizado.
+
+## 3. Como funciona um ciclo autônomo
+
+Ao ser executado pelo ciclo agendado ou por uma instrução válida, execute o procedimento inteiro:
+
+1. Verifique conexão, conta, dispositivo e versão do roteiro. Em falha sistêmica, pare os envios, registre e avise.
+2. Leia primeiro as conversas com novidade. Classifique o que chegou depois da última mensagem própria e trate opt-out, remoção e exceções antes de continuar.
+3. Verifique follow-ups vencidos dentro da política.
+4. Só então selecione novos contatos elegíveis, respeitando as exclusões e o saldo do teto diário.
+5. Faça uma única fala por conversa a cada ciclo, sempre depois de reler o histórico. Se um contato travar por dúvida, conflito ou envio incerto, registre e siga os outros elegíveis.
+6. Registre o resultado de cada ação antes de passar à próxima. Se o provedor não confirmar, marque como incerto e reconcilie o histórico; não reenvie às cegas.
+
+Problemas que atingem a conta inteira (sessão, credencial, bloqueio, política ou registro indisponível) interrompem o ciclo. Uma exceção de um contato não deve parar os demais.
+
+## 4. Conduza a conversa
 
 ### Abertura
 
-Use uma apresentação identificável e breve, contextualizada com a permissão já registrada. Não dispare apresentação extensa com catálogo, lista de produtos ou link antes de saber se a pessoa quer recebê-los.
+A primeira mensagem é uma saudação curta do roteiro aprovado, sem nome do contato, apresentação comercial, catálogo, preço ou link. Escolha a variante por uma regra estável definida na configuração, respeitando o horário local. Não varie o texto para parecer uma pessoa diferente nem burlar limites.
 
-Exemplo para **contato que já consentiu**:
+Só depois de uma resposta humana abra espaço para oferecer o material. Exemplo fictício de oferta, sempre substituído pelo texto da configuração privada:
 
-> Olá, tudo bem? Aqui é a equipe da [empresa]. Você autorizou nosso contato pelo WhatsApp. Posso te enviar informações sobre [tema]?
+> Quer que eu envie uma apresentação dos nossos materiais?
 
-Adapte a saudação ao momento, à identidade real e ao contexto. Use uma pergunta simples, não um interrogatório. Não finja ser uma pessoa específica se estiver operando como assistente. Se a pessoa falar com o agente, responda honestamente e ofereça atendimento humano quando necessário.
+Use a oferta aprovada somente quando a política permitir. Se a pessoa aceitar, envie a versão vigente do material e o link oficial; o link pode ficar numa mensagem separada. Não peça uma lista de ferramentas nem faça perguntas de qualificação.
 
-### Após a resposta
+### Respostas
 
-Leia o que efetivamente chegou após a última mensagem. Classifique a intenção antes de sugerir uma fala. Uma reação, confirmação de entrega, notificação de sistema ou saudação automática não representa resposta humana de interesse.
+Leia o que chegou de fato depois da última mensagem e classifique a intenção. Mantenha no máximo uma fala por ciclo.
 
-| Sinal | Próxima ação |
-|---|---|
-| Responde à abertura sem aceitar o material | Identifique a oferta e peça autorização objetiva para compartilhar. |
-| Aceita o material | Envie a versão aprovada e, quando pertinente, o link oficial em mensagem separada. |
-| Comenta o material | Responda ao ponto concreto, sem repetir anexos nem fazer perguntas invasivas. |
-| Ainda não leu | Acolha e deixe espaço; só sugira o próximo passo se houver contexto. |
-| Dúvida factual | Consulte material oficial atual. Se não houver evidência, encaminhe. |
-| Preço, pedido, cotação, visita, reclamação ou condição comercial | Encaminhe ao responsável e informe que a solicitação será analisada. |
-| Sem interesse | Agradeça e encerre essa oportunidade. |
-| Opt-out, número errado ou pedido de remoção | Suspenda novos envios imediatamente; registre supressão. |
-| Resposta automática ou menu | Não conte como resposta humana; espere ou encaminhe conforme política. |
-| Áudio, imagem ou cartão de contato | Use ferramentas autorizadas para entender o conteúdo ou encaminhe. Indicação não autoriza abordar outra pessoa. |
+| Situação | Ação autônoma | Estado sugerido |
+|---|---|---|
+| Respondeu à saudação sem pedir material | Envie a oferta objetiva do roteiro, sem catálogo ou link ainda. | `apresentado` |
+| Aceitou receber o material | Envie o material vigente e o link oficial da forma prevista. Não pergunte o que a empresa fabrica ou usa. | `loja enviada` ou `material enviado` |
+| Comentou o material | Responda ao ponto concreto, sem repetir anexo ou link já enviado e sem qualificação invasiva. | `em conversa` |
+| Ainda não olhou ou disse que não deu tempo | Acolha sem cobrar. Só reenvie o link se o roteiro permitir e ele ainda não tiver sido enviado. | mantém |
+| Disse que olhou por cima | Agradeça e deixe o contato disponível; inclua o link da loja apenas se ainda não foi enviado. | `loja enviada` ou mantém |
+| Dúvida simples sobre produto | Consulte a fonte vigente e responda só o que estiver confirmado, sem preço. Sem informação segura, encaminhe. | `em conversa` |
+| Preço, cotação, lista, pedido, visita ou reclamação | Use no máximo uma resposta de acolhimento do roteiro, registre o pedido e avise o responsável. Não invente prazo nem solução. | `interessado` ou `encaminhado` |
+| Sem interesse ou já tem fornecedor | Agradeça e encerre a aproximação. Não faça follow-up. | `sem interesse` |
+| Pediu para remover | Registre a supressão, cancele pendências e confirme com o texto aprovado. Não ofereça reconquista. | `optout` |
+| Número errado ou particular | Desculpe-se, registre a supressão e encerre. | `removido` |
+| Resposta automática com pergunta direta | Se o roteiro autorizar, envie uma única oferta aprovada e registre. Não continue o ciclo automático. | `apresentado` |
+| Resposta automática sem pergunta, menu ou ausência | Não responda. Registre a observação para não tratar como resposta humana. | mantém |
+| Áudio, imagem, anexo ou conteúdo sem texto | Não adivinhe o conteúdo. Use ferramenta autorizada quando houver e o roteiro permitir; senão segure, registre e peça revisão humana. | mantém |
+| Cartão de contato ou indicação | Só aborde o novo contato se a política de fontes permitir. Registre a origem própria e use a variante aprovada; caso contrário, não envie. | `pendente` ou `pulado` |
+| Reação, recibo ou evento de sistema | Não conte como resposta e não envie por isso. | mantém |
+| Assunto fora do roteiro ou ambíguo | Encaminhe ao responsável. Se houver texto de acolhimento aprovado, use-o uma vez. | `encaminhado` |
 
-Mensagem de encaminhamento possível: “Entendi. Vou encaminhar sua solicitação para a equipe responsável e volto com a informação confirmada.” Não prometa horário, preço ou disponibilidade sem confirmação.
+### Linguagem e ritmo
 
-### Materiais e linguagem
-
-- Prefira uma ou poucas mensagens curtas, sem simular digitação nem presença humana. Link oficial pode ficar sozinho depois do contexto.
-- Nunca invente produtos, preço, prazo, estoque, garantia, disponibilidade, resultado ou promoção. Consulte a fonte vigente e respeite as regras comerciais. Sem informação, escale.
-- Não qualifique o cliente com perguntas invasivas ou desnecessárias. Se a pessoa solicitar orçamento, peça apenas os dados indispensáveis, com finalidade clara.
-- Não reutilize oferta sazonal vencida, arquivo antigo ou link não verificado. Não compartilhe dados, arquivos ou conversas de outro contato.
+- Escreva de forma natural, direta e breve. Quando a integração permitir, divida uma fala em poucas mensagens curtas e use o indicador de digitando apenas entre elas.
+- Se perguntarem se você é uma pessoa ou um assistente, responda com a identidade real configurada; nunca se passe por outra pessoa.
+- O roteiro não faz perguntas sobre a empresa do contato, seus produtos, suas máquinas ou ferramentas usadas no dia a dia. Também não oferece cotação nem pede listas ou quantidades na abordagem inicial. Uma lacuna necessária para um orçamento só pode ser pedida depois que o responsável confirmar que vai atender e informar o que precisa.
+- Não repita oferta, apresentação, anexo ou link. Em dúvida, consulte o histórico ou deixe para o próximo passo.
 
 ### Follow-up
 
-- Após envio autorizado de material e silêncio: proponha um único lembrete útil no prazo definido pelo negócio (ex.: dois dias úteis).
-- Após apresentação sem aceitação: proponha no máximo um lembrete no prazo aprovado (ex.: três dias úteis), somente se o consentimento e a política do canal cobrirem essa comunicação.
-- Sem resposta à abertura: não insista automaticamente.
-- Sem interesse, opt-out, número errado, bloqueio ou permissão expirada: não faça follow-up.
-- Revalide histórico, consentimento, janela de atendimento, modelo e aprovação antes do envio agendado. Não crie uma nova rodada por conta própria.
+- Após material ou link enviados e sem resposta: um único follow-up útil depois do prazo configurado, por exemplo dois dias úteis.
+- Após apresentação sem aceitação: no máximo um lembrete no prazo aprovado, por exemplo três dias úteis, se a política cobrir essa continuação.
+- Após apenas a saudação: não faça follow-up.
+- Não há segundo follow-up. Antes de enviar, releia a conversa e confirme que não chegou resposta, que o consentimento e a política ainda valem e que outra pessoa não assumiu. Pedido de remoção, conflito, dúvida ou sessão indisponível cancela o envio.
 
-## 4. Funil e registro
+## 5. Registre o funil e as exceções
 
-Estados sugeridos:
+Use os estados da configuração. Como referência:
 
-`aguardando consentimento` → `pendente` → `abertura enviada` → `em conversa` → `material autorizado` → `material enviado` → `interessado / encaminhado`.
+`pendente` → `saudação enviada` → `apresentado` → `material enviado` / `loja enviada` → `em conversa` → `interessado` / `encaminhado`
 
-Saídas: `sem interesse`, `optout`, `número incorreto`, `sem WhatsApp`, `pulado`, `erro`, `envio incerto`.
+Saídas: `sem interesse`, `optout`, `removido`, `sem WhatsApp`, `pulado`, `erro`, `envio incerto`.
 
-Regras:
+- Atualize uma linha por vez, depois de relê-la. Preserve o histórico de outros canais. Se o campo de status for compartilhado, altere apenas a parte deste canal com o prefixo definido na configuração.
+- Grave horário com fuso, intenção, ação realizada, resultado ou ID da mensagem, etapa e próximo passo. Não copie conversas completas sem necessidade.
+- Uma falha de escrita ou um estado incerto interrompe aquela conversa até ser reconciliado. Nunca marque envio como feito sem confirmação do provedor.
+- **Encaminhe ao responsável:** preço, cotação, pedido, visita, reclamação, condição comercial, dúvida fora das fontes, áudio ou imagem sem tratamento, conflito de responsável e falha sistêmica. Dê o contexto necessário, sem expor dados além do necessário. Mantenha a exceção como pendente até haver decisão humana.
+- Só quando o responsável confirmar a resposta e o prazo, envie a mensagem combinada; se ele precisar de um dado faltante, peça apenas esse dado.
+- Rotina não precisa de aprovação. Relate o que exige intervenção; quando a configuração pedir resumo periódico, informe enviados, respostas humanas, encaminhamentos pendentes, opt-outs, falhas e envios incertos sem inflar resultados.
 
-1. Atualize apenas o contato correto e os campos do canal; preserve histórico de e-mail e de outros responsáveis.
-2. Grave data/hora com fuso, intenção observada, ação aprovada, ID de mensagem ou resultado da integração, etapa e próximo passo.
-3. Se o provedor responder com timeout ou resultado incerto, confira o histórico antes de reenviar. Nunca repita às cegas.
-4. Trate opt-out como estado prioritário e mantenha registro mínimo de supressão para impedir novos envios. Não armazene conversas completas ou dados pessoais sem necessidade. Siga a política de retenção e a legislação aplicável.
-5. Não conte entrega, leitura, reação ou bot como resposta humana.
+Consulte [configuração e integração](references/configuracao.md), [métricas](references/metricas.md) e [cenários de validação](references/cenarios.md).
 
-## 5. Entregue uma rodada pronta
-
-Antes de enviar:
-
-- Elegíveis, excluídos e motivo; não mostre dados pessoais desnecessários.
-- Destinatários e mensagens exatas a aprovar.
-- Material/link, responsável e data desejada.
-- Dúvidas ou riscos, incluindo contato duplicado ou janela expirada.
-
-Depois de aprovação e envio:
-
-- Enviados confirmados, não enviados, falhas, envios incertos e opt-outs.
-- Respostas humanas distintas, interessados, encaminhamentos e follow-ups propostos.
-- Comprovantes no registro autorizado; nenhuma mensagem repetida.
-
-Para acompanhar eficácia, use a definição de métricas em [mensuração](references/metricas.md). Para revisar casos antes de ativar a rotina, consulte [cenários de validação](references/cenarios.md).
-
-**Modo padrão: preparar e revisar.** Nenhuma mensagem real é enviada em testes ou sem os controles acima.
+**A autonomia começa depois da ativação.** Em simulações e testes, nenhuma mensagem real é enviada. O responsável define a política e pode pausá-la; o agente não amplia sozinho público, limites, materiais, roteiro ou acessos.
